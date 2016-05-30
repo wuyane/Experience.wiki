@@ -7,7 +7,7 @@ server端就是remote server，可以是任意的浏览器。当我们的脚本�
 
 client端简单说来就是我们的测试代码，我们测试代码中的一些行为，比如打开浏览器，转跳到特定的url等操作是以http请求的方式发送给被 测试浏览器，也就是remote server；remote server接受请求，并执行相应操作，并在response中返回执行状态、返回值等信息；
 
- [](C:\Users\WuYane\Desktop\webDriver.jpg)
+
 ###**Geb测试代码**
 
 > class LoginPage extends Page {
