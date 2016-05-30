@@ -65,7 +65,7 @@ client端简单说来就是我们的测试代码，我们测试代码中的一�
  
  **The solution**
  1.page页面获取的元素不唯一，geb获取到多个元素会报此错，重新获取元素，保证元素唯一
-2.具体的指明要获取多个元素中的第几个元素如： \$("div", 0)或者\$("div", 0, title: "section")
+ 2.具体的指明要获取多个元素中的第几个元素如： \$("div", 0)或者\$("div", 0, title: "section")
 
 ----------
 
@@ -78,7 +78,7 @@ client端简单说来就是我们的测试代码，我们测试代码中的一�
 > charset=utf-8","Host":"localhost:20656","User-Agent":"Apache-HttpClient/4.4.1    (Java/1.8.0_60)"},"httpVersion":"1.1","method":"POST","post":"{\"id\":\":wdc:1464585689847\"}","url":"/clear","urlParsed":{"anchor":"","query":"","file":"clear","directory":"/","path":"/clear","relative":"/clear","port":"","host":"","password":"","user":"","userInfo":"","authority":"","protocol":"","source":"/clear","queryKey":{},"chunks":["clear"]},"urlOriginal":"/session/f3c3f510-2625-11e6-bd5a-cf69d84f8a16/element/:wdc:1464585689847/clear"}}
 
  **The solution**
- 1.跟浏览器窗口大小有很大的关系，一般要在配置文件中设置浏览器大小，防    止页面css样式变化而导致页面不可操作              phantomJsDriver.manage().window().maximize()
+ 1.跟浏览器窗口大小有很大的关系，一般要在配置文件中设置浏览器大小，防    止页面css样式变化而导致页面不可操作             phantomJsDriver.manage().window().maximize()
 
 
 
@@ -101,7 +101,7 @@ client端简单说来就是我们的测试代码，我们测试代码中的一�
 
 **The solution**
 
- 1.这个是在弹出confrim 或者alert时容易报的错，主要原因还是元素定位不准确，比如现在用的phantomJS对元素的定位就要精准，尽量定位到时a标签或者button上click()，而且范围要小
+ 1.这个是在弹出confrim 或者alert时容易报的错，主要原因还是元素定位不准确，比如现在用的phantomJS对元素的定位就要精准，尽量定位到时a标签或者button上click()，定位元素范围要小
 
 ----------
 
