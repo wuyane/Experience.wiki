@@ -134,7 +134,7 @@ client端简单说来就是我们的测试代码，我们测试代码中的一�
 ``  def setupSpec(){
         def phantomJsDriver= new PhantomJSDriver()
         phantomJsDriver.manage().window().maximize()     
-        this.driver=phantomJsDriver
-        new WebDriverWait(driver,30000)
+        this.driver=phantomJsDriver     
+        new WebDriverWait(driver,30000)   
    }
 ``
