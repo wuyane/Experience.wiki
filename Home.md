@@ -114,7 +114,7 @@ client端简单说来就是我们的测试代码，我们测试代码中的一�
 > geb.waiting.WaitTimeoutException: condition did not pass in 60.0   
 > seconds. Failed with exception: - See more at:
 
-The solution
+**The solution**
 
 1.等待超时，可以延长一下等待时间，同时当前的运行环境，服务器的响应速度对Geb测试也有很大的影响，程序执行的快，而响应的时间长就会超时，所有只能估计一个大概等待时间
 2.自己本身的错误，错误的页面跳转
@@ -133,7 +133,7 @@ The solution
 
 ``  def setupSpec(){
         def phantomJsDriver= new PhantomJSDriver()
-        phantomJsDriver.manage().window().maximize()
+        phantomJsDriver.manage().window().maximize()     
         this.driver=phantomJsDriver
         new WebDriverWait(driver,30000)
    }
