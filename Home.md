@@ -134,17 +134,17 @@ client端简单说来就是我们的测试代码，我们测试代码中的一�
 1.在不断开romteServer的情况下再打开一个新的driver创建新的session继续执行测试
 
   
-def setupSpec(){  
+`def setupSpec(){  `
 
-        def phantomJsDriver= new PhantomJSDriver()  
+        `def phantomJsDriver= new PhantomJSDriver()  `
 
-        phantomJsDriver.manage().window().maximize()   
+        `phantomJsDriver.manage().window().maximize()   `
     
-        this.driver=phantomJsDriver    
+        `this.driver=phantomJsDriver    `
    
-        new WebDriverWait(driver,30000)   
+        `new WebDriverWait(driver,30000)   `
   
-   }  
+   `}  `
 
 
 
