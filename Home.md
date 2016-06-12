@@ -1,3 +1,5 @@
+
+***
 #Geb测试分享
 ###**WebDriver 是… …？**
    WebDriver是一个用来写网页自动化测试的工具。它致力于模拟真实用户的行为并尽可能的实现HTML上的交互。Selenium 2，又名 WebDriver，它的主要新功能是集成了 Selenium 1.0 以及 WebDriver，也就是说 Selenium 2 是 Selenium 和 WebDriver 两个项目的合并，即 Selenium 2 兼容 Selenium，它既支持 Selenium API 也支持 WebDriver API。
@@ -132,9 +134,16 @@ client端简单说来就是我们的测试代码，我们测试代码中的一�
 1.在不断开romteServer的情况下再打开一个新的driver创建新的session继续执行测试
 
 ``  def setupSpec(){
-        def phantomJsDriver= new PhantomJSDriver()
-        phantomJsDriver.manage().window().maximize()     
-        this.driver=phantomJsDriver     
+        def phantomJsDriver= new PhantomJSDriver()  
+
+        phantomJsDriver.manage().window().maximize()   
+    
+        this.driver=phantomJsDriver    
+   
         new WebDriverWait(driver,30000)   
    }
 ``
+
+***
+
+***
