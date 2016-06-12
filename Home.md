@@ -130,11 +130,12 @@ The solution
 **The solution**
 
 1.在不断开romteServer的情况下再打开一个新的driver创建新的session继续执行测试
-def setupSpec(){
-        def phantomJsDriver= new PhantomJSDriver()
-        phantomJsDriver.manage().window().maximize()
-        this.driver=phantomJsDriver
-        new WebDriverWait(driver,30000)
-    }
+
+> def setupSpec(){
+>        def phantomJsDriver= new PhantomJSDriver()
+>        phantomJsDriver.manage().window().maximize()
+ >       this.driver=phantomJsDriver
+  >      new WebDriverWait(driver,30000)
+ >   }
 
 
