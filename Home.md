@@ -82,7 +82,7 @@ client端简单说来就是我们的测试代码，我们测试代码中的一�
 
  1.跟浏览器窗口大小有很大的关系，一般要在配置文件中设置浏览器大小，防    止页面css样式变化而导致页面不可操作             phantomJsDriver.manage().window().maximize()
 
-
+----------
 
 > Element is not currently visible and may not be manipulated exception  #11637
 >
