@@ -137,5 +137,4 @@ The solution
         this.driver=phantomJsDriver
         new WebDriverWait(driver,30000)
    }
-```
 
