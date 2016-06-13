@@ -84,7 +84,6 @@ client端简单说来就是我们的测试代码，我们测试代码中的一�
 ###Geb测试异常及解决思路总结
 
 
-
  ``` geb.error.SingleElementNavigatorOnlyMethodException: Method click()
  can only be called on single element navigators but it was called on a
  navigator with size 2. Please use the spread operator to call this
@@ -100,12 +99,13 @@ client端简单说来就是我们的测试代码，我们测试代码中的一�
 ----------
 
 
-
 ```
  org.openqa.selenium.InvalidElementStateException:   
  {"errorMessage":"Element is not currently interactable and may not be 
  manipulated","request":{"headers":{"Accept-Encoding":"gzip,deflate","Connection":"Keep-Alive","Content-Length":"27","Content-Type":"application/json;
- charset=utf-8","Host":"localhost:20656","User-Agent":"Apache-HttpClient/4.4.1    (Java/1.8.0_60)"},"httpVersion":"1.1","method":"POST","post":"{\"id\":\":wdc:1464585689847\"}","url":"/clear","urlParsed":{"anchor":"","query":"","file":"clear","directory":"/","path":"/clear","relative":"/clear","port":"","host":"","password":"","user":"","userInfo":"","authority":"","protocol":"","source":"/clear","queryKey":{},"chunks":["clear"]},"urlOriginal":"/session/f3c3f510-2625-11e6-bd5a-cf69d84f8a16/element/:wdc:1464585689847/clear"}} ```
+ charset=utf-8","Host":"localhost:20656","User-Agent":"Apache-HttpClient/4.4.1    (Java/1.8.0_60)"},"httpVersion":"1.1","method":"POST","post":"{\"id\":\":wdc:1464585689847\"}","url":"/clear","urlParsed":{"anchor":"","query":"","file":"clear","directory":"/","path":"/clear","relative":"/clear","port":"","host":"","password":"","user":"","userInfo":"","authority":"","protocol":"","source":"/clear","queryKey":{},"chunks":["clear"]},"urlOriginal":"/session/f3c3f510-2625-11e6-bd5a-cf69d84f8a16/element/:wdc:1464585689847/clear"}} 
+``` 
+
 
  **The solution**
 
@@ -113,14 +113,15 @@ client端简单说来就是我们的测试代码，我们测试代码中的一�
 
 ----------
 
-``` Element is not currently visible and may not be manipulated exception  #11637
+``` 
+Element is not currently visible and may not be manipulated exception  #11637
 ```
 
   **The solution**
 
  1. 元素不可见时不可以操作，可能的原因是元素本身是不可见的，还有就是页面js或者ajax延迟加载隐藏元素还没有加载出来，要在触发js或者ajax后让浏览器等待服务器响应一定的时间后再进行操作
-2. 如果截图上已经可见隐藏元素显示出来，还报出些错，这个跟浏览器窗口大小有关系，一般配置好了，这个问题就可能会避免
-3. 页面的js或者ajax没有被触发，原因也很多比如浏览器的js不兼容，触发不了，这时要修改js,还有定位的元素不够精准，范围太大
+ 2. 如果截图上已经可见隐藏元素显示出来，还报出些错，这个跟浏览器窗口大小有关系，一般配置好了，这个问题就可能会避免
+ 3. 页面的js或者ajax没有被触发，原因也很多比如浏览器的js不兼容，触发不了，这时要修改js,还有定位的元素不够精准，范围太大
 
     
 
@@ -129,7 +130,9 @@ client端简单说来就是我们的测试代码，我们测试代码中的一�
 
  
 
-``` java.lang.AssertionError: no browser confirm() was raised  ```
+``` 
+java.lang.AssertionError: no browser confirm() was raised  
+```
 
 **The solution**
 
