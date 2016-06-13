@@ -1,33 +1,51 @@
 
 ***
 #Geb测试分享
-###**Geb是什么？**
-  Geb是浏览器自动化(browser automation)的解决方案，它以强大的Selenium WebDriver作为构建基础，能控制浏览器模拟人的行为进行网站上的操作，并发挥了Groovy的编程语言，作为DSL(Domain-Specific Language)的优势，构建出一套浏览器自动化的专属语法，并提供类似jQuery的操作方法，来获取网页中的Dom元素，从而快速编写测试
-###**Geb可以做什么**
-  Geb可以用来做Web的自动化测试，比如网站的自动化测试，包含：功能测试（Functional Testing）和验收测试(User Acceptance Testing)并生成网站截图的快照
-###**Geb的优点**
-  1. Geb易学易懂易用,不需要太多的java基础
-  2. 高度整合现有的测试框架：junit,Spock,TestNG等
-  3. 开发流程的整合，可以搭配 Grails,Gradle,Maven,Jenkins等等
-  4. Geb支持很多核心浏览器：Firfox,Internet Explorer,PhantomJS, Google Chrome,Opera,还对 Chrome on Android, Safari on iphone&ipad有着支持
-  5. 支持远程驱动程序RemoteWebDriver
-  6. 更方便的获取网页组件如：Checkbox,Select,MultipleSelect,Textarea,FileInput,RadioButtons等
+###**Geb的简介？**
+*   Geb是浏览器自动化(browser automation)的解决方案。
+*   Geb可以用来做Web的自动化测试功能测试（Functional Testing）和验收测试(User Acceptance Testing)并生成网站截图的快照 
+*   Geb的优点:易学易懂易用,高度整合现有的测试框架,开发流程的整合，可以搭配 Grails,Gradle,Maven,Jenkins等等,Geb支持很多核心浏览器,更方便的获取网页组件  
+* Geb测试的环境要求:JDK7以上,Groovy2.3以上,Firdfox33以上 
 
-###**Geb测试的环境要求**
-  在开发前要检查一下自己电脑上是否安装了java/Groovy,建义版本如下：
-   1. JDK7以上
-   2. Groovy2.3以上
-   3. Firdfox33以上
-
-###**Geb与WebDriver的关系**
-   前面说了Geb是构建在WebDriver之上的，那么我们了解一下WebDriver。WebDriver是一个用来写网页自动化测试的工具，它致力于模拟真实用户的行为并尽可能的实现HTML上的交互。Selenium 2，又名 WebDriver，它的主要新功能是集成了 Selenium 1.0 以及 WebDriver，也就是说 Selenium 2 是 Selenium1.0 和 WebDriver 两个项目的合并，即 Selenium 2 兼容 Selenium，它既支持 Selenium API 也支持 WebDriver API 也就是说Geb测试也可以参考WebDriver API。
-### **简述WebDriver原理**
-webdriver是按照server – client的经典设计模式设计的。
-server端就是remote server，可以是任意的浏览器。当我们的脚本启动浏览器后，该浏览器就是remote server，它的职责就是等待client发送请求并做出相应；
-client端简单说来就是我们的测试代码，我们测试代码中的一些行为，比如打开浏览器，转跳到特定的url等操作是以http请求的方式发送给被 测试浏览器，也就是remote server；remote server接受请求，并执行相应操作，并在response中返回执行状态、返回值等信息；
+###**Geb与WebDriver**
+   webdriver是按照server – client的经典设计模式设计的,server端就是remote server，可以是任意的浏览器。当我们的脚本启动浏览器后，该浏览器就是remote server，它的职责就是等待client发送请求并做出相应;client端简单说来就是我们的测试代码，我们测试代码中的一些行为，比如打开浏览器，转跳到特定的url等操作是以http请求的方式发送给被测试浏览器，也就是remote server；remote server接受请求，并执行相应操作，并在response中返回执行状态、返回值等信息.Geb是构建在WebDriver之上，Geb测试也可以参考WebDriver API。
 
 ###**Geb测试代码完整案例与解析**
- **在这里以测试登录功能为例，分为两个部分：page页面和测试代码**
+ **在这里以Grails框架和Firefox做Geb测试，以用户登录功能为例分为两个部分：配置和代码**
+#####Grails的BuildConfig,groovy配置
+```
+def gebVersion = "0.13.1"
+ def seleniumVersion = "2.52.0"
+dependencies {
+       
+        test "org.grails:grails-datastore-test-support:1.0.2-grails-2.4"
+        test "org.seleniumhq.selenium:selenium-support:2.52.0"
+       test("org.seleniumhq.selenium:selenium-firefox-driver:$seleniumVersion")        
+        test "org.gebish:geb-spock:$gebVersion"       
+        
+    }
+ plugins {
+      
+        test ":geb:$gebVersion"
+    }
+```
+#####GebConfig.groovy的配置
+```
+import org.openqa.selenium.firefox.FirefoxDriver
+import org.openqa.selenium.firefox.FirefoxProfile
+import org.openqa.selenium.phantomjs.PhantomJSDriver
+driver = {
+    	FirefoxProfile profile = new FirefoxProfile()
+    	profile.setPreference("intl.accept_languages", "en-us")
+		def driverInstance = new FirefoxDriver(profile)
+		driverInstance.manage().window().maximize()
+		driverInstance
+}
+baseUrl = 'http://127.0.0.1:8080/aircare/'
+baseNavigatorWaiting = true
+atCheckWaiting = true
+autoClearCookies = true
+```
 ```
 //page页面  
  class LoginPage extends Page {
@@ -73,6 +91,7 @@ client端简单说来就是我们的测试代码，我们测试代码中的一�
      }
 ```
 范例说明：when then 是geb测试的基本格式要配对使用，when里面可以写一些操作比如点击按钮，填写表单，获取元素的值等，then 里面可以写一些条件判断，对于when里一些操作之后期望达到的结果作出断言，也有一些很重要的语法要了解如下：
+
 1. to ：表示让浏览器去到哪个page页面
 2. go ：和to表达的意思相同，只是go 要接收一个字符行式的url 比如：go 'www.baidu.com'
 3. value:将数据填入到表单
@@ -109,7 +128,7 @@ client端简单说来就是我们的测试代码，我们测试代码中的一�
 
  **The solution**
 
- 1.跟浏览器窗口大小有很大的关系，一般要在配置文件中设置浏览器大小，防止页面css样式变化而导致页面不可操作             phantomJsDriver.manage().window().maximize()
+ 1.跟浏览器窗口大小有很大的关系，一般要在配置文件中设置浏览器大小，防止页面css样式变化而导致页面不可操作,可这样配置一下             phantomJsDriver.manage().window().maximize()
 
 ----------
 
@@ -170,4 +189,3 @@ def setupSpec(){
           new WebDriverWait(driver,30000)  
     }  
 ```
-
