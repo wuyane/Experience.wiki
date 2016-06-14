@@ -23,8 +23,7 @@ dependencies {
         test "org.gebish:geb-spock:$gebVersion"       
         
     }
- plugins {
-      
+ plugins {      
         test ":geb:$gebVersion"
     }
 ```
