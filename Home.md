@@ -30,7 +30,7 @@ dependencies {
 #####Geb中GebConfig.groovy的配置
 ```
 import org.openqa.selenium.firefox.FirefoxDriver
-import org.openqa.selenium.firefox.FirefoxProfile
+import org.openqa.selenium.firefox.FirefoxProfile
 import org.openqa.selenium.phantomjs.PhantomJSDriver
 driver = {
         FirefoxProfile profile = new FirefoxProfile()
