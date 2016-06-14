@@ -75,7 +75,8 @@ autoClearCookies = true
    3. content :表示page包含的内容（获取的页面元素）
 
 
-```    //测试代码 
+```    
+      //测试代码 
       def "用户可以正常登录"(){
         when:
         to LoginPage
