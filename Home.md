@@ -11,7 +11,7 @@
    webdriver是按照server – client的经典设计模式设计的,server端就是remote server，可以是任意的浏览器。当我们的脚本启动浏览器后，该浏览器就是remote server，它的职责就是等待client发送请求并做出相应;client端简单说来就是我们的测试代码，我们测试代码中的一些行为，比如打开浏览器，转跳到特定的url等操作是以http请求的方式发送给被测试浏览器，也就是remote server；remote server接受请求，并执行相应操作，并在response中返回执行状态、返回值等信息.Geb是构建在WebDriver之上，Geb测试也可以参考WebDriver API。
 
 ###**Geb测试代码完整案例与解析**
- ** 在这里以Grails框架和Firefox做Geb测试，以用户登录功能为例
+ **在这里以Grails框架和Firefox做Geb测试，以用户登录功能为例**
 #####Grails的BuildConfig.groovy配置
 ```
 def gebVersion = "0.13.1"
