@@ -35,9 +35,9 @@ import org.openqa.selenium.phantomjs.PhantomJSDriver
 driver = {
         FirefoxProfile profile = new FirefoxProfile()
         profile.setPreference("intl.accept_languages", "en-us")
-	def driverInstance = new FirefoxDriver(profile)
-	driverInstance.manage().window().maximize()
-	driverInstance
+	     def driverInstance = new FirefoxDriver(profile)
+	     driverInstance.manage().window().maximize()
+	     driverInstance
 }
 baseUrl = 'http://127.0.0.1:8080/aircare/'
 baseNavigatorWaiting = true
