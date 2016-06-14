@@ -12,15 +12,14 @@
 
 ###**Geb测试代码完整案例与解析**
  **在这里以Grails框架和Firefox做Geb测试，以用户登录功能为例分为两个部分：配置和代码**
-#####Grails的BuildConfig,groovy配置
+#####Grails的BuildConfig.groovy配置
 ```
 def gebVersion = "0.13.1"
- def seleniumVersion = "2.52.0"
-dependencies {
-       
+def seleniumVersion = "2.52.0"
+dependencies {       
         test "org.grails:grails-datastore-test-support:1.0.2-grails-2.4"
         test "org.seleniumhq.selenium:selenium-support:2.52.0"
-       test("org.seleniumhq.selenium:selenium-firefox-driver:$seleniumVersion")        
+        test("org.seleniumhq.selenium:selenium-firefox-driver:$seleniumVersion")        
         test "org.gebish:geb-spock:$gebVersion"       
         
     }
@@ -37,9 +36,9 @@ import org.openqa.selenium.phantomjs.PhantomJSDriver
 driver = {
     	FirefoxProfile profile = new FirefoxProfile()
     	profile.setPreference("intl.accept_languages", "en-us")
-		def driverInstance = new FirefoxDriver(profile)
-		driverInstance.manage().window().maximize()
-		driverInstance
+	def driverInstance = new FirefoxDriver(profile)
+	driverInstance.manage().window().maximize()
+	driverInstance
 }
 baseUrl = 'http://127.0.0.1:8080/aircare/'
 baseNavigatorWaiting = true
