@@ -1,7 +1,7 @@
 
 ***
 #Geb测试分享
-###**Geb的简介？**
+###**Geb的简介**
 *   Geb是浏览器自动化(browser automation)的解决方案。
 *   Geb可以用来做Web的自动化测试功能测试（Functional Testing）和验收测试(User Acceptance Testing)并生成网站截图的快照 
 *   Geb的优点:易学易懂易用,高度整合现有的测试框架，可以搭配 Grails,Gradle,Maven,Jenkins等等,Geb支持很多核心浏览器,更方便的获取网页组件  
