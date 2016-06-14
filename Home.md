@@ -70,9 +70,9 @@ autoClearCookies = true
  
  ```
  范例说明：先定义一个LoginPage页面，用来在测试环境启动好后，浏览器根据测试代码打开这个LoginPage页面，而在这个页面上是用jQuery对涉及到测试的页面元素进行获取，也可以自定义一些登录方法去便于复用（以上，login(String phoneNum,String pwd)是自定义登录方法）。Geb在page页面定义了三个很重要的静态属性，如下:
-   1. url :表示页面要跳转的地址或者网址（如果配置了baseUrl则page页面要写成相对路径）
+   1. url: 表示页面要跳转的地址或者网址（如果配置了baseUrl则page页面要写成相对路径）
    2. at: 判断跳转的页面是否在自己所希望的这个页面上
-   3. content :表示page包含的内容（获取的页面元素）
+   3. content: 表示page包含的内容（获取的页面元素）
 
 
 ```    
@@ -94,10 +94,10 @@ autoClearCookies = true
 
 1. to ：表示让浏览器去到哪个page页面
 2. go ：和to表达的意思相同，只是go 要接收一个字符行式的url 比如：go 'www.baidu.com'
-3. value:将数据填入到表单
-4. text: 获取页面元素包含的文字
-5. waitFor: 等待一个条件被满足
-6. click:模拟点击页面元素事件
+3. value： 将数据填入到表单
+4. text： 获取页面元素包含的文字
+5. waitFor： 等待一个条件被满足
+6. click：模拟点击页面元素事件
 
 #####运行测试
 ```
