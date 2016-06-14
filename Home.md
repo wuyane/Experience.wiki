@@ -27,7 +27,7 @@ dependencies {
         test ":geb:$gebVersion"
     }
 ```
-#####GebConfig.groovy的配置
+#####Geb中GebConfig.groovy的配置
 ```
 import org.openqa.selenium.firefox.FirefoxDriver
 import org.openqa.selenium.firefox.FirefoxProfile
