@@ -83,8 +83,10 @@ class BookController {
 }
 ```
 ### action的入参:params与common对象
+
 - params：一个map集合，用户请求的参数以及controller,action,fromat,都会放入到params中
  用params构建一个实体对象
+
 ```
 def book=new Book(params)
 ```
@@ -100,17 +102,21 @@ def b = Book.get(params.id)
 [person: [homeAddress: [country: 'USA', city: 'St. Louis']]]
 ```
 - cmmoned命令对象
+
 和domain一样，domain类会生成表，属性会生成相应的列，grails会对domain类进行验证，而commoned对象不会生成表，grails不会对其验证，可以通过加注解，让grails 去验证
 ```
 def save(BookCommoned book){}
 
 ```
 1.grails会根据params中的参数对BookCommoned对象的属性类型进行相应的类型转换,转换失败则将错误放在这个命令对象的Errors集合中
+
 2.类型转换成功之后再进行约束验证，如验证错误将错误信息存在Errors中，
+
 3.进行数据处理
 
 ### 数据返回（Models and Views）
-- **render的使用**
+- render的使用
+
 一个简单的返回：
 ```
 def show() {
@@ -173,7 +179,7 @@ render(contentType: "application/json") {
 }
 ```
 
--** redirect的使用**
+- redirect的使用
 重定向到本类中的一个action（）处理
 ```
 redirect(action: login)
@@ -192,7 +198,7 @@ redirect(action: 'myaction', params: [myparam: "myvalue"])
 ```
 ##视图（view）
 ### GSP Tags
-- ** GSP标签 **
+-  GSP标签 
 ```
 <g:set var="now" value="${new Date()}" />
 <g:if test="${session.role == 'admin'}"></g:if>
@@ -206,7 +212,7 @@ redirect(action: 'myaction', params: [myparam: "myvalue"])
 </g:each>
 <g:render template="bookTemplate" model="[book: myBook]" />
 ```
-- ** 自定义标签 **
+-  自定义标签 
 自定义标签放在grails-app/taglib 目录下，以TagLib结尾，默认以g作为前缀，也可以自定义命名空间
 ```
 class SimpleTagLib {
@@ -275,7 +281,7 @@ class UrlMappings {
     }
 }
 ``` 
-- ** 映射到REST 资源 **
+-  映射到REST 资源 
 ```
 "/book"(resource:'book')
 ```
@@ -290,27 +296,27 @@ GET         |/book/edit   | edit
 PUT         |/book        | update
 DELETE      |/book        | delete
 
-- ** 重定向url映射**
+-  重定向url映射
 
 ```
 "/viewBooks"(redirect: '/books/list')
 "/viewAuthors"(redirect: [controller: 'author', action: 'list'])
 "/viewPublishers"(redirect: [controller: 'publisher', action: 'list', permanent: true])
 ```
-- ** 动态controller和Action **
+- 动态controller和Action 
 ```
 static mappings = {
     "/$controller/$action?/$id?"()
 }
 ```
-- ** 映射到视图 **
+-  映射到视图 
 
 ```
 static mappings = {
     "/"(view: "/index")  // map the root URL
 }
 ```
-- ** 映射到响应代码 **
+-  映射到响应代码 
 ```
 static mappings = {
    "403"(view: "/errors/forbidden")
