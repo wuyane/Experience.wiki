@@ -355,7 +355,7 @@ class MyInterceptor {
 }
 ```
 #### 拦截器与过滤器
-在grails 3.0以前的版本支持过滤器的概念，在新版本中也保持向后兼容，但被认为是已过时的，Grails 3.0中的新的拦截器概有很多优越的方面,最重要的是拦截器可以使用Groovy的CompileStatic注释来优化性能
+在grails 3.0以前的版本支持过滤器的概念，在新版本中也保持向后兼容，但被认为是已过时的，Grails 3.0中新的拦截器有很多优越的方面,最重要的是拦截器可以使用Groovy的CompileStatic注释来优化性能
 ###匹配请求的Interceptor
 可以配置拦截器匹配任何请求或者matchAll方法中指定的controller进行拦截
 ```
@@ -454,6 +454,8 @@ class BookController {
 ```
 - html:请求参数fromat='html'则withFormat中 html 块将被调用
 - * ：没有明确的格式相匹配（通配符）块可以用来处理所有其他格式。
+##本单总结
+Grails3.0 在web层没有太大的变化。Controller,Action,GSP都还是一样的，新增了拦截器Interceptor功能.相比老的过滤器性能更优越
 
 
 
