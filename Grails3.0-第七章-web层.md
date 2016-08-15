@@ -4,12 +4,12 @@
 
  控制器是整个web开发的核心，用于接收用户的请求，并将请求交由相应的action处理，最后将结果返回给客户端，控制器里可以写多个Action,和Interceptor
 
-### 用cygwin64创建Controller 会在grails-app/controllers/myapp/BookController.groovy目录中:
+#### 用cygwin64创建Controller 会在grails-app/controllers/myapp/BookController.groovy目录中:
 ```
 grails create-controller book
 
 ```
-### 控制器的作用域（Scoped Controllers）
+#### 控制器的作用域（Scoped Controllers）
 - prototype (default) ：这个是grails中默认的，会在用户每一次请求时重新创建一个controller（多例）
 - session ：在用户的会话范围创建一个controller
 - singleton ：只有一个控制器的实例存在，（单例）
@@ -24,7 +24,7 @@ grails.controllers.defaultScope = "singleton"
 ````
 但grails推荐使用多例（prototype）这样可以避免数据被所有的请求所共享带来的安全隐患问题
 
-### 拦截器（Interceptor）
+#### 拦截器（Interceptor）
 写在controller中的Interceptor可以对这个controller下的所有Action进行拦截，只有before和after 两类拦截器，也可以通过except，only关键字排除和指定部分action
 - before 是还没有执行action之前拦截之后再做某些事情，如判断用户是否登录，如果Interceptor返回true就拦截，反之放行
 - after 是执行action之后，还没有渲染页面之前时拦截之后做某些事情
@@ -56,7 +56,7 @@ action 就是用来处理用户请求，在grails 中以方法的形式定义Act
 static defaultAction = "list"
 ```
 
-### action 中可以使用的作用域用来存取数据:
+#### action 中可以使用的作用域用来存取数据:
 - servletContext:整个应用范围
 - session ：一次会话范围
 - request ：一次请求范围
@@ -82,7 +82,7 @@ class BookController {
     }
 }
 ```
-### action的入参:params与common对象
+#### action的入参:params与common对象
 
 - params：一个map集合，用户请求的参数以及controller,action,fromat,都会放入到params中
  用params构建一个实体对象
@@ -101,20 +101,20 @@ def b = Book.get(params.id)
 ```
 [person: [homeAddress: [country: 'USA', city: 'St. Louis']]]
 ```
-- cmmoned命令对象
+-  Command命令对象
 
-和domain一样，domain类会生成表，属性会生成相应的列，grails会对domain类进行验证，而commoned对象不会生成表，grails不会对其验证，可以通过加注解，让grails 去验证
+和domain一样，domain类会生成表，属性会生成相应的列，grails会对domain类进行验证，而 Command对象不会生成表，grails不会对其验证，可以通过加注解，让grails 去验证
 ```
-def save(BookCommoned book){}
+def save(BookCommand book){}
 
 ```
-1.grails会根据params中的参数对BookCommoned对象的属性类型进行相应的类型转换,转换失败则将错误放在这个命令对象的Errors集合中
+1.grails会根据params中的参数对BookCommand对象的属性类型进行相应的类型转换,转换失败则将错误放在这个命令对象的Errors集合中
 
 2.类型转换成功之后再进行约束验证，如验证错误将错误信息存在Errors中，
 
 3.进行数据处理
 
-### 数据返回（Models and Views）
+#### 数据返回（Models and Views）
 - render的使用
 
 一个简单的返回：
@@ -197,7 +197,7 @@ redirect(url: "http://grails.org")
 redirect(action: 'myaction', params: [myparam: "myvalue"])
 ```
 ##视图（view）
-### GSP Tags
+#### GSP Tags
 -  GSP标签 
 ```
 <g:set var="now" value="${new Date()}" />
@@ -229,12 +229,12 @@ def formatBook = { attrs, body ->
     out << "</div>"
 }
 ```
-### GSP指令
+#### GSP指令
 
 ```
 <%@ page import="java.awt.*" %>
 ```
-### 布局与Sitemesh
+#### 布局与Sitemesh
 
 sitemesh布局类似一个页面的母版，可以在多个页面进行复用，比如网站的头部与底部，这个布局页在grails-app/views/layouts 目录下
 例如 sitemesh页：
@@ -267,7 +267,8 @@ sitemesh布局类似一个页面的母版，可以在多个页面进行复用，
 - layoutHead  用于输出目标页面的头部
 - layoutBody  用于输出目标页面的body中的内容
 
-** 内联布局 **
+**内联布局**
+
 ```
 <g:applyLayout name="myLayout" template="bookTemplate" collection="${books}" />
 ```
@@ -332,6 +333,133 @@ static mappings = {
    "500"(controller: "errors", action: "serverError")
 }
 ```
+##拦截器
+
+虽然Grails的controller支持细粒度的拦截器，但使用有限，当在多个controller或者更大的应用程序时就会变得难以管理。Grails3.0创建的拦截器在grails-app/controllers目录下
+创建Interceptors
+```
+$ grails create-interceptor MyInterceptor
+```
+默认内容如下：
+```
+class MyInterceptor {
+
+  boolean before() { true }
+
+  boolean after() { true }
+
+  void afterView() {
+    // no-op
+  }
+
+}
+```
+#### 拦截器与过滤器
+在grails 3.0以前的版本支持过滤器的概念，在新版本中也保持向后兼容，但被认为是已过时的，Grails 3.0中的新的拦截器概有很多优越的方面,最重要的是拦截器可以使用Groovy的CompileStatic注释来优化性能
+###匹配请求的Interceptor
+可以配置拦截器匹配任何请求或者matchAll方法中指定的controller进行拦截
+```
+class AuthInterceptor {
+  AuthInterceptor() {
+    matchAll()
+    .excludes(controller:"login")
+  }
+
+  boolean before() {
+    // perform authentication
+  }
+}
+```
+或者使用命名参数
+```
+class LoggingInterceptor {
+  LoggingInterceptor() {
+    match(controller:"book", action:"show") // using strings
+    match(controller: ~/(author|publisher)/) // using regex
+  }
+
+  boolean before() {
+   
+  }
+}
+```
+可用的命名参数有：
+- namespace controller的命名空间
+- controller controller的名字
+- action action的名字
+- method HTTP方法
+- uri 请求的URL(不能与其它参数结合使用)
+
+#### 拦截器优先级(控制拦截器的执行顺序)
+
+```
+class AuthInterceptor {
+
+ // int order = HIGHEST_PRECEDENCE
+    int order = LOWEST_PRECEDENCE  
+}
+```
+也可以在grails-app/conf/application.yml中配置拦截器的优先级，这个配置会覆盖拦截器默认的顺序
+```
+beans:
+  authInterceptor:
+    order: 50
+```
+##内容协商
+Grails支持内容协商，用http请求头中的format参数 或者映射的url,通俗说就是通过请求参数中的format给客户端返回相应类型的文件
+
+#### 配置Mime 类型
+Grails就配置了不同的内容类型在grails-app/conf 配置。使用grails.mime.types。类型设置:
+```
+grails.mime.types = [ // the first one is the default format
+    all:           '*/*', // 'all' maps to '*' or the first available format in withFormat
+    atom:          'application/atom+xml',
+    css:           'text/css',
+    csv:           'text/csv',
+    form:          'application/x-www-form-urlencoded',
+    html:          ['text/html','application/xhtml+xml'],
+    js:            'text/javascript',
+    json:          ['application/json', 'text/json'],
+    multipartForm: 'multipart/form-data',
+    rss:           'application/rss+xml',
+    text:          'text/plain',
+    hal:           ['application/hal+json','application/hal+xml'],
+    xml:           ['text/xml', 'application/xml']
+]
+```
+#### 使用format参数进行内容协商
+比如说，一个控制器动作可以返回各种不同格式的资源：HTML，XML和JSON。哪种格式是客户端要获得的？客户端控制这个最简单，最可靠的方法是通过一个format的URL参数。
+如果客户端面希望资源为XML，你可以这样使用URL：
+```
+http://my.domain.org/books?format=xml
+```
+在controller 中witFormat处理特定响应格式
+```
+import grails.converters.JSON
+import grails.converters.XML
+
+class BookController {
+
+    def list() {
+        def books = Book.list()
+
+        withFormat {
+            html bookList: books
+            json { render books as JSON }
+            xml { render books as XML }
+            '*' { render books as JSON }
+        }
+    }
+}
+```
+- html:请求参数fromat='html'则withFormat中 html 块将被调用
+- * ：没有明确的格式相匹配（通配符）块可以用来处理所有其他格式。
+
+
+
+
+
+
 
 
 
