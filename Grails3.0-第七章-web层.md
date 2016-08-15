@@ -394,11 +394,11 @@ class LoggingInterceptor {
 }
 ```
 可用的命名参数有：
-- namespace controller的命名空间
-- controller controller的名字
-- action action的名字
-- method HTTP方法
-- uri 请求的URL(不能与其它参数结合使用)
+- namespace: controller的命名空间
+- controller: controller的名字
+- action: action的名字
+- method: HTTP方法
+- uri: 请求的URL(不能与其它参数结合使用)
 
 #### 拦截器优先级(控制拦截器的执行顺序)
 
