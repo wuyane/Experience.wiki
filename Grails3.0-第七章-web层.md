@@ -272,6 +272,10 @@ sitemesh布局类似一个页面的母版，可以在多个页面进行复用，
 ```
 <g:applyLayout name="myLayout" template="bookTemplate" collection="${books}" />
 ```
+####防表单重复提交
+```
+<g:form useToken="true" ...>
+```
 ##URL映射
 就是定义url的规则，默认是/controller/action/id,grails2.5这个目录是在grails-app/conf/UrlMappings.groovy目录下，grails3.0现在放在grails-app/controllers/UrlMappings.groovy下
 - ** 映射到Controllers and Actions **
@@ -331,6 +335,12 @@ static mappings = {
    "403"(controller: "errors", action: "forbidden")
    "404"(controller: "errors", action: "notFound")
    "500"(controller: "errors", action: "serverError")
+}
+```
+- 映射到HTTP方法
+```
+static mappings = {
+   "/product/$id"(controller:"product", action: "update", method: "PUT") 
 }
 ```
 ##拦截器
@@ -457,7 +467,6 @@ class BookController {
 
 ##本单总结
 Grails3.0 在web层没有太大的变化。Controller,Action,GSP都还是一样的，新增了拦截器Interceptor功能.相比老的过滤器性能更优越
-
 
 
 
