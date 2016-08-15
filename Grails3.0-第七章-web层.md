@@ -26,7 +26,7 @@ grails.controllers.defaultScope = "singleton"
 
 #### 拦截器（Interceptor）
 写在controller中的Interceptor可以对这个controller下的所有Action进行拦截，只有before和after 两类拦截器，也可以通过except，only关键字排除和指定部分action
-- before 是还没有执行action之前拦截之后再做某些事情，如判断用户是否登录，如果Interceptor返回true就拦截，反之放行
+- before 是还没有执行action之前拦截之后再做某些事情，如判断用户是否登录，如果Interceptor返回false就不执行Action
 - after 是执行action之后，还没有渲染页面之前时拦截之后做某些事情
 ```
 def beforeInterceptor = [action: this.&auth, except: 'login']//拦截条件
