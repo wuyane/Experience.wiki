@@ -416,7 +416,7 @@ beans:
     order: 50
 ```
 ##内容协商
-Grails支持内容协商，用http请求头中的format参数 或者映射的url,通俗说就是通过请求参数中的format给客户端返回相应类型的文件
+Grails支持内容协商，可以通过http请求头中的format参数或者映射的url,通俗说就是通过请求参数中的format给客户端返回相应类型的文件
 
 #### 配置Mime 类型
 Grails就配置了不同的内容类型在grails-app/conf 配置。使用grails.mime.types。类型设置:
