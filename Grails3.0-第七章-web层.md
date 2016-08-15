@@ -1,5 +1,5 @@
 #web 层（The Web Layer）
-这一章主要涉及到用grails3.0开发web应用程序，对controller,action,view 分别做了讲解，内容比较细致也很凌散，现自己整理并汇总了一下本章的主要知识要点，供大家参考。
+这一章主要涉及到用grails3.0开发web应用程序，对controller,action,view ，Interceptor等分别做了讲解，内容比较细致，现自己整理并汇总了一下本章的主要知识要点，供大家参考。
 ##控制器（Controller）
 
  控制器是整个web开发的核心，用于接收用户的请求，并将请求交由相应的action处理，最后将结果返回给客户端，控制器里可以写多个Action,和Interceptor
@@ -454,6 +454,7 @@ class BookController {
 ```
 - html:请求参数fromat='html'则withFormat中 html 块将被调用
 - * ：没有明确的格式相匹配（通配符）块可以用来处理所有其他格式。
+
 ##本单总结
 Grails3.0 在web层没有太大的变化。Controller,Action,GSP都还是一样的，新增了拦截器Interceptor功能.相比老的过滤器性能更优越
 
