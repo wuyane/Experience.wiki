@@ -4,7 +4,7 @@
 
  控制器是整个web开发的核心，用于接收用户的请求，并将请求交由相应的action处理，最后将结果返回给客户端，控制器里可以写多个Action,和Interceptor
 
-#### 用cygwin64创建Controller 会在grails-app/controllers/myapp/BookController.groovy目录中:
+#### 创建Controller 
 ```
 grails create-controller book
 
